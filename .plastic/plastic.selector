@@ -1,0 +1,4 @@
+repository "Cloud Repositories/Stupid Sandbox@5772749146658@cloud"
+  path "/"
+    br "/main"
+    co "/main"
