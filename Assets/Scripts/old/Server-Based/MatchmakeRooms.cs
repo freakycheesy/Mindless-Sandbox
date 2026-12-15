@@ -3,9 +3,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using Photon.Pun;
 using Photon.Realtime;
-using System;
-using System.Collections;
-using UnityEngine.SceneManagement;
 
 public class MatchmakeRooms : MonoBehaviourPunCallbacks {
 
