@@ -1,6 +1,7 @@
 using JamesFrowen.SimpleWeb;
 using System;
 using System.Collections.Generic;
+using System.Security.Authentication;
 
 namespace Riptide.Transports.WebSockets
 {
@@ -17,10 +18,12 @@ namespace Riptide.Transports.WebSockets
         public event EventHandler<DisconnectedEventArgs> Disconnected;
 
 
-        public WebSocketServer(TcpConfig config)
+        public WebSocketServer(TcpConfig config, SslConfig sslConfig)
         {
             Config = config;
-            wsServer = new SimpleWebServer(ushort.MaxValue, Config, ushort.MaxValue, 5000, new(), ushort.MaxValue);
+            Secure = sslConfig.enabled;
+            //SslConfig sslConfig = SslConfigLoader.Load(Secure, sslCertJson, sslProtocols);
+            wsServer = new SimpleWebServer(ushort.MaxValue, Config, ushort.MaxValue, 5000, sslConfig, ushort.MaxValue);
             wsServer.onConnect += OnConnect;
             wsServer.onDisconnect += OnDisconnect;
         }
