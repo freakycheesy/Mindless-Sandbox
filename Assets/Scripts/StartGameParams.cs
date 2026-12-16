@@ -1,8 +1,11 @@
 using System;
 
-[Serializable]
-public struct StartGameParams
+namespace Mindless.Sandbox
 {
-    public ServerSettings serverSettings;
-    public bool online;
+    [Serializable]
+    public struct StartGameParams
+    {
+        public ServerSettings serverSettings;
+        public bool online;
+    }
 }

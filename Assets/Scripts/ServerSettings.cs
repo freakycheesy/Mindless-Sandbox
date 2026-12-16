@@ -1,15 +1,18 @@
 using System;
 using UnityEngine;
 
-[Serializable]
-public struct ServerSettings
+namespace Mindless.Sandbox
 {
-    public int maxPlayers;
+    [Serializable]
+    public struct ServerSettings
+    {
+        public int maxPlayers;
 
-    public string mapId;
+        public string mapId;
 
-    public int maxAmmo;
-    public bool pvp;
-    public bool godMode;
-    public bool weaponsOnSpawn;
+        public int maxAmmo;
+        public bool pvp;
+        public bool godMode;
+        public bool weaponsOnSpawn;
+    }
 }
