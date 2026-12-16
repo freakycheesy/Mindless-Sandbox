@@ -53,6 +53,7 @@ namespace Riptide.Transports.WebSockets
         public void Shutdown()
         {
             connections.Clear();
+            wsServer.Stop();
         }
 
         public void Start(ushort port)

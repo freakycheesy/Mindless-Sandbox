@@ -1,6 +1,9 @@
 using JamesFrowen.SimpleWeb;
 using Riptide.Utils;
 using System;
+using System.Linq;
+using System.Net;
+using System.Net.Sockets;
 
 namespace Riptide.Transports.WebSockets
 {
@@ -50,16 +53,24 @@ namespace Riptide.Transports.WebSockets
 
         public bool Connect(string hostAddress, out Connection connection, out string connectError)
         {
-            connection = null;
             connectError = $"Invalid host address '{hostAddress}'! IP and port should be separated by a colon, for example: '127.0.0.1:7777'.";
-            var builder = new UriBuilder("ws",hostAddress);
+            if (!ParseHostAddress(hostAddress, out IPAddress ip, out ushort port))
+            {
+                connection = null;
+                return false;
+            }
+
+            var builder = new UriBuilder("ws",ip.ToString(), port);
+            RiptideLogger.Log(LogType.Info, $"Connecting to {builder.ToString()}");
             try
             {
                 wsClient.Connect(builder.Uri);
             }
-            catch
+            catch (SocketException exception)
             {
+                connection = null;
                 OnConnectionFailed();
+                RiptideLogger.Log(LogType.Error, exception.Message);
                 return false;
             }
             connection = wsConnection = new WebSocketConnection(null, this);
@@ -86,6 +97,34 @@ namespace Riptide.Transports.WebSockets
             {
                 RiptideLogger.Log(LogType.Error, "WSSClient.Send: Connection does not match");
             }
+        }
+
+
+        /// <summary>Parses <paramref name="hostAddress"/> into <paramref name="ip"/> and <paramref name="port"/>, if possible.</summary>
+        /// <param name="hostAddress">The host address to parse.</param>
+        /// <param name="ip">The retrieved IP.</param>
+        /// <param name="port">The retrieved port.</param>
+        /// <returns>Whether or not <paramref name="hostAddress"/> was in a valid format.</returns>
+        private bool ParseHostAddress(string hostAddress, out IPAddress ip, out ushort port)
+        {
+            string[] ipAndPort = hostAddress.Split(':');
+            string ipString = "";
+            string portString = "";
+            if (ipAndPort.Length > 2)
+            {
+                // There was more than one ':' in the host address, might be IPv6
+                ipString = string.Join(":", ipAndPort.Take(ipAndPort.Length - 1));
+                portString = ipAndPort[ipAndPort.Length - 1];
+            }
+            else if (ipAndPort.Length == 2)
+            {
+                // IPv4
+                ipString = ipAndPort[0];
+                portString = ipAndPort[1];
+            }
+
+            port = 0; // Need to make sure a value is assigned in case IP parsing fails
+            return IPAddress.TryParse(ipString, out ip) && ushort.TryParse(portString, out port);
         }
     }
 }
