@@ -7,7 +7,7 @@ using System.Net.Sockets;
 
 namespace Riptide.Transports.WebSockets
 {
-    public class WebSocketClient : WebSocketPeer,IClient
+    public class WebSocketClient : WebSocketPeer, IClient
     {
         private readonly TcpConfig Config;
         private readonly SimpleWebClient wsClient;
@@ -56,7 +56,11 @@ namespace Riptide.Transports.WebSockets
         {
             connectError = $"Invalid host address '{hostAddress}'! IP and port should be separated by a colon, for example: '127.0.0.1:7777'.";
 
-            var builder = new UriBuilder(GetScheme() + hostAddress);
+            var builder = new UriBuilder
+            {
+                Scheme = GetScheme(),
+                Host = hostAddress.Replace(hostAddress.Substring(hostAddress.IndexOf(':')), string.Empty)
+            };
             RiptideLogger.Log(LogType.Info, $"Connecting to {builder.Uri.ToString()}");
             try
             {
@@ -85,7 +89,7 @@ namespace Riptide.Transports.WebSockets
 
         protected internal override void Send(byte[] dataBuffer, int amount, Connection connection)
         {
-            if(connection == wsConnection)
+            if (connection == wsConnection)
             {
                 wsClient.Send(new(dataBuffer, 0, amount));
             }
