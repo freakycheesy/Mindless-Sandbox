@@ -1,0 +1,18 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/MainUSS.uss?fileID=7433441132597879392&amp;guid=17a0aa738e8c0c943ab9c2ab948a164a&amp;type=3#MainUSS"/>
+    <ui:VisualElement name="mainMenu" style="flex-grow: 1; position: absolute; top: 0%; left: 0%; bottom: 0%; right: 0%;">
+        <ui:VisualElement name="logo" style="flex-grow: 1; position: absolute;">
+            <ui:Button text="" name="logoBackdrop" style="background-color: rgba(0, 0, 0, 0.506); -unity-background-image-tint-color: rgb(0, 0, 0); color: rgb(0, 0, 0); position: absolute; height: 149px; width: 796px; top: 89px; left: 25px; border-left-color: rgba(149, 149, 149, 0); border-right-color: rgba(149, 149, 149, 0); border-top-color: rgba(149, 149, 149, 0); border-bottom-color: rgba(149, 149, 149, 0);"/>
+            <ui:Label text="Mindless Sandbox" name="logoText" class="title" style="font-size: 71px; color: rgb(255, 255, 255); position: absolute; top: 109px; left: 247px; -unity-text-align: middle-left;"/>
+            <ui:Image source="project://database/Assets/Textures/UI/Icons/PlayerIcon.png?fileID=2800000&amp;guid=c7cbb90fdf9136a4daf2085a3e5015d5&amp;type=3#PlayerIcon" name="logoIcon" style="right: -265px; bottom: -279px; left: 19px; top: 52px; position: absolute; align-items: auto; align-content: auto;"/>
+        </ui:VisualElement>
+        <ui:Button text="START NEW GAME" name="start" class="sidebutton" style="margin-top: 300px;"/>
+        <ui:Button text="FIND MULTIPLAYER GAME" name="findgames" class="sidebutton"/>
+        <ui:Button text="OPTIONS" name="options" enable-rich-text="true" class="sidebutton"/>
+        <ui:Button text="DISCONNECT" name="disconnect" enable-rich-text="true" class="sidebutton" style="margin-top: 150px;"/>
+        <ui:Button text="QUIT" name="quit" enable-rich-text="true" class="sidebutton"/>
+    </ui:VisualElement>
+    <ui:VisualElement name="startGame" enabled="false" style="flex-grow: 1; position: absolute; top: 0%; left: 0%; bottom: 0%; right: 0%; display: flex; visibility: hidden;">
+        <ui:Image enabled="true" style="position: absolute; top: 64px; left: 128px; right: 128px; bottom: 64px; background-image: url(&quot;project://database/Assets/UI/UIMask.png?fileID=21300000&amp;guid=90f99e007ced5284c93670bc5c1e1274&amp;type=3#UIMask&quot;);"/>
+    </ui:VisualElement>
+</ui:UXML>

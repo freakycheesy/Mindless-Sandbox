@@ -7,16 +7,16 @@ using System.Net.Sockets;
 
 namespace Riptide.Transports.WebSockets
 {
-    public class WebSocketClient : WebSocketPeer, IClient
+    public class WebClient : WebPeer, IClient
     {
         private readonly TcpConfig Config;
         private readonly SimpleWebClient wsClient;
-        private WebSocketConnection wsConnection;
+        private WebConnection wsConnection;
         public event EventHandler Connected;
         public event EventHandler ConnectionFailed;
         public event EventHandler<DataReceivedEventArgs> DataReceived;
         public event EventHandler<DisconnectedEventArgs> Disconnected;
-        public WebSocketClient(TcpConfig config, bool secure)
+        public WebClient(TcpConfig config, bool secure)
         {
             Config = config;
             wsClient = SimpleWebClient.Create(ushort.MaxValue, 5000, Config);
@@ -29,17 +29,17 @@ namespace Riptide.Transports.WebSockets
 
         private void OnError(Exception exception)
         {
-            RiptideLogger.Log(LogType.Error, $"WSSClient Error: {exception}");
+            RiptideLogger.Log(LogType.Error, $"WSClient Error: {exception}");
         }
 
         private void OnData(ArraySegment<byte> segment)
         {
-            DataReceived?.Invoke(this, new(segment.Array, segment.Count, wsConnection));
+            DataReceived?.Invoke(this, new DataReceivedEventArgs(segment.Array, segment.Count, wsConnection));
         }
 
         private void OnDisconnect()
         {
-            Disconnected?.Invoke(this, new(wsConnection, DisconnectReason.Disconnected));
+            Disconnected?.Invoke(this, new DisconnectedEventArgs(wsConnection, DisconnectReason.Disconnected));
         }
 
         private void OnConnectionFailed()
@@ -56,11 +56,7 @@ namespace Riptide.Transports.WebSockets
         {
             connectError = $"Invalid host address '{hostAddress}'! IP and port should be separated by a colon, for example: '127.0.0.1:7777'.";
 
-            var builder = new UriBuilder
-            {
-                Scheme = GetScheme(),
-                Host = hostAddress.Replace(hostAddress.Substring(hostAddress.IndexOf(':')), string.Empty)
-            };
+            var builder = new UriBuilder(GetScheme() + hostAddress);
             RiptideLogger.Log(LogType.Info, $"Connecting to {builder.Uri.ToString()}");
             try
             {
@@ -73,7 +69,7 @@ namespace Riptide.Transports.WebSockets
                 RiptideLogger.Log(LogType.Error, exception.Message);
                 return false;
             }
-            connection = wsConnection = new WebSocketConnection(null, this);
+            connection = wsConnection = new WebConnection(-1, this);
             return true;
         }
 
@@ -87,16 +83,9 @@ namespace Riptide.Transports.WebSockets
             wsClient.ProcessMessageQueue();
         }
 
-        protected internal override void Send(byte[] dataBuffer, int amount, Connection connection)
+        protected internal override void Send(byte[] dataBuffer, int amount, int connection)
         {
-            if (connection == wsConnection)
-            {
-                wsClient.Send(new(dataBuffer, 0, amount));
-            }
-            else
-            {
-                RiptideLogger.Log(LogType.Error, "WSSClient.Send: Connection does not match");
-            }
+            wsClient.Send(new ArraySegment<byte>(dataBuffer, 0, amount));
         }
     }
 }

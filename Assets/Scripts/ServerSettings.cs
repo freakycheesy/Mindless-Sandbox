@@ -7,7 +7,7 @@ namespace Mindless.Sandbox
     public struct ServerSettings
     {
         public int maxPlayers;
-
+        public string[] addons;
         public string mapId;
 
         public int maxAmmo;
