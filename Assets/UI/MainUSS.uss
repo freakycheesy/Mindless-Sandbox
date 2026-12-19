@@ -19,29 +19,86 @@
     border-right-color: rgba(0, 0, 0, 0);
     border-top-color: rgba(0, 0, 0, 0);
     border-bottom-color: rgba(0, 0, 0, 0);
+    transition-duration: 0.3s;
 }
 
 .sidebutton:hover {
     color: rgb(85, 255, 0);
     filter: drop-shadow(0 0 2 rgb(255, 255, 255));
+    transition-duration: 0.3s;
 }
 
 .sidebutton:active {
     color: rgb(51, 153, 0);
     filter: drop-shadow(0 0 2 rgba(0, 0, 0, 0.251));
+    transition-duration: 0.3s;
 }
-
-
 
 .colorbutton {
     color: rgb(255, 255, 255);
     -unity-font-definition: url("project://database/Assets/Fonts/Tahoma.ttf?fileID=12800000&guid=1d066611c1a558d4385bd55fa2e472da&type=3#Tahoma");
+    transition-duration: 0.1s;
 }
 
 .colorbutton:hover {
     filter: drop-shadow(0 0 2 rgb(255, 255, 255));
+    transition-duration: 0.3s;
 }
 
 .colorbutton:active {
     filter: drop-shadow(0 0 2 rgb(0, 0, 0));
+    transition-duration: 0.3s;
+}
+
+.levelSelect .unity-scroll-view__content-container {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.levelWidget {
+    width: 240px;
+    height: 180px;
+    margin: 4px;
+    flex-shrink: 0;
+    min-width: 240px;
+    min-height: 180px;
+    max-width: 240px;
+    max-height: 180px;
+}
+
+
+
+
+
+.popin {
+    transition-duration: 0.5s;
+    visibility: visible;
+}
+
+.popout {
+    transition-duration: 0.5s;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.whitebutton {
+    background-image: url("project://database/Assets/UI/Background.png?fileID=21300000&guid=2f7c106eb38852d49b56a3f4e71a729a&type=3#Background");
+    transition-duration: 0.3s;
+    -unity-font-definition: url("project://database/Assets/Fonts/Tahoma.ttf?fileID=12800000&guid=1d066611c1a558d4385bd55fa2e472da&type=3#Tahoma");
+}
+
+.whitebutton:hover {
+    background-image: url("project://database/Assets/UI/Background.png?fileID=21300000&guid=2f7c106eb38852d49b56a3f4e71a729a&type=3#Background");
+    transition-duration: 0.3s;
+    -unity-font-definition: url("project://database/Assets/Fonts/Tahoma.ttf?fileID=12800000&guid=1d066611c1a558d4385bd55fa2e472da&type=3#Tahoma");
+    -unity-background-image-tint-color: rgb(85, 255, 0);
+    color: rgb(255, 255, 255);
+}
+
+.whitebutton:active {
+    background-image: url("project://database/Assets/UI/Background.png?fileID=21300000&guid=2f7c106eb38852d49b56a3f4e71a729a&type=3#Background");
+    transition-duration: 0.3s;
+    -unity-font-definition: url("project://database/Assets/Fonts/Tahoma.ttf?fileID=12800000&guid=1d066611c1a558d4385bd55fa2e472da&type=3#Tahoma");
+    -unity-background-image-tint-color: rgb(170, 255, 128);
+    color: rgb(255, 255, 255);
 }

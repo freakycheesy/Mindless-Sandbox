@@ -7,35 +7,56 @@ namespace Mindless.Sandbox.UI
     {
         private MainUI mainUI;
         private VisualElement startMenu;
+        private ScrollView filters;
+        private ScrollView levels;
+        private ScrollView server;
         private bool startEnabled;
+        public VisualTreeAsset levelWidgetTemplate;
+        public string selectedLevel;
         void Start()
         {
             mainUI = MainUI.instance;
             startMenu = mainUI.document.rootVisualElement.Q("startMenu");
+            var background = startMenu.Q("background");
+            filters = background.Q<ScrollView>("filters");
+            levels = background.Q<ScrollView>("levels");
+            server = background.Q<ScrollView>("server");
             mainUI.start.clicked += EnableStartMenu;
 
             var returnBtn = startMenu.Q("return") as Button;
             returnBtn.clicked += DisableStartMenu;
-            startEnabled = false;
-            startMenu.SetEnabled(startEnabled);
-            startMenu.visible = startEnabled;
+
+            DisableStartMenu();
         }
         private void EnableStartMenu()
         {
             if (startEnabled) return;
             startEnabled = true;
+            startMenu.RemoveFromClassList("popout");
+            startMenu.AddToClassList("popin");
             UpdateStartMenu();
         }
         private void DisableStartMenu()
         {
             if (!startEnabled) return;
             startEnabled = false;
+            startMenu.RemoveFromClassList("popin");
+            startMenu.AddToClassList("popout");
             UpdateStartMenu();
         }
         private void UpdateStartMenu()
         {
             startMenu.SetEnabled(startEnabled);
-            startMenu.visible = startEnabled;
+            levels.Clear();
+            selectedLevel = string.Empty;
+            foreach(var level in GameApplication.Levels)
+            {
+                var levelWidget = levelWidgetTemplate.Instantiate().Q<Button>();
+                levelWidget.clicked += () => selectedLevel = level.Key;
+                levelWidget.text = level.Value.levelName;
+                levelWidget.Q<Image>().sprite = level.Value.levelIcon;
+                levels.contentContainer.Add(levelWidget);
+            }
         }
         /*
         private void ToggleStartMenu()

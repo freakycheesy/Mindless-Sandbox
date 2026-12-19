@@ -21,17 +21,18 @@ namespace Mindless.Sandbox.UI
             document = GetComponent<UIDocument>();
             InitializeMainMenu();
 
-            GameApplication.gameClient.client.Connected += Client_Connected;
-            GameApplication.gameClient.client.Disconnected += Client_Disconnected;
+            GameApplication.GameClient.client.Connected += Client_Connected;
+            GameApplication.GameClient.client.Disconnected += Client_Disconnected;
         }
 
         private void InitializeMainMenu()
         {
-            start = document.rootVisualElement.Q("start") as Button;
-            findgames = document.rootVisualElement.Q("findgames") as Button;
-            options = document.rootVisualElement.Q("options") as Button;
-            disconnect = document.rootVisualElement.Q("disconnect") as Button;
-            quit = document.rootVisualElement.Q("quit") as Button;
+            var root = document.rootVisualElement;
+            start = root.Q<Button>("start");
+            findgames = root.Q<Button>("findgames");
+            options = root.Q<Button>("options");
+            disconnect = root.Q<Button>("disconnect");
+            quit = root.Q<Button>("quit");
             disconnect.visible = false;
             start.clicked += OnStart;
             findgames.clicked += OnFindGames;

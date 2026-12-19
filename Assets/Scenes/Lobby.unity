@@ -64126,7 +64126,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.00091512734}
+  m_AnchoredPosition: {x: 0, y: 0.0009167034}
   m_SizeDelta: {x: 0, y: 300}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1225097757
@@ -75868,7 +75868,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 560f114a59ad6054785bb91ee4cecde2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainUI
-  windows: []
+  document: {fileID: 0}
 --- !u!1 &1440628771
 GameObject:
   m_ObjectHideFlags: 0

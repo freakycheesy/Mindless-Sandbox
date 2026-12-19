@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5cc069d33edb76741aabb239a6da2cb3, type: 3}
   m_Name: cheesy.MindlessSandbox
   m_EditorClassIdentifier: Assembly-CSharp::Addon
-  addonId: 
-  addonAuthor: 
-  addonName: 
+  id: cheesy.MindlessSandbox
+  addonAuthor: cheesy
+  addonName: MindlessSandbox
   props: []
+  levels:
+  - {fileID: 11400000, guid: ca58e181f73321242aca3285e1e79665, type: 2}

@@ -11,6 +11,7 @@ namespace Mindless.Sandbox
         private TcpConfig tcpConfig = new TcpConfig(true, 5000, 20000);
         private void Awake()
         {
+            DontDestroyOnLoad(gameObject);
             WebClient webClient = new(tcpConfig, false);
             client = new Client(webClient);
         }
