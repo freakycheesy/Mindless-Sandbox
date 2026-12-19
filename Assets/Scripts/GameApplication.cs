@@ -95,7 +95,14 @@ namespace Mindless.Sandbox
                 Props.Add(level.id, level);
             }
         }
+        public static void StartNewGame(StartGameParams startParams)
+        {
+            if (startParams.online) GameClient.SwitchToWebClient();
+            else GameClient.SwitchToOfflineClient();
 
+            GameClient.GameServer.Start(startParams.serverSettings);
+            LoadLevel(startParams.serverSettings.levelId);
+        }
         public static void Disconnect()
         {
             InGame = false;

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -13,6 +14,7 @@ namespace Mindless.Sandbox.UI
         private bool startEnabled;
         public VisualTreeAsset levelWidgetTemplate;
         public string selectedLevel;
+        public StartGameParams startGameParams;
         void Start()
         {
             mainUI = MainUI.instance;
@@ -22,12 +24,18 @@ namespace Mindless.Sandbox.UI
             levels = background.Q<ScrollView>("levels");
             server = background.Q<ScrollView>("server");
             mainUI.start.clicked += EnableStartMenu;
-
+            server.Q<Button>("start").clicked += StartGame;
             var returnBtn = startMenu.Q("return") as Button;
             returnBtn.clicked += DisableStartMenu;
 
             DisableStartMenu();
         }
+
+        private void StartGame()
+        {
+            GameApplication.StartNewGame(startGameParams);
+        }
+
         private void EnableStartMenu()
         {
             if (startEnabled) return;
