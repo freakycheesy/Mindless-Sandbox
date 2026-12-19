@@ -14,6 +14,7 @@ namespace Mindless.Sandbox.Core.Server
     {
         public Riptide.Server server { get; set; }
         public Dictionary<ushort, ServerClient> clients = new Dictionary<ushort, ServerClient>();
+        public int nextPropId = 0;
         public Dictionary<int, ServerProp> props = new Dictionary<int, ServerProp>();
         public ServerSettings ServerSettings { get; set; }
         public readonly TcpConfig TcpConfig;
@@ -91,6 +92,15 @@ namespace Mindless.Sandbox.Core.Server
                     case (ushort)CommandIds.TrySpawnProp:
                         SpawnProp(eventArgs.FromConnection.Id, eventArgs.Message.GetSerializable<SpawnPropMessage>());
                         break;
+                    case (ushort)CommandIds.TryRequestProp:
+                        RequestProp(eventArgs.FromConnection.Id, eventArgs.Message.GetInt());
+                        break;
+                    case (ushort)CommandIds.TryPlayerInput:
+                        HandlePlayerInput(eventArgs.FromConnection.Id, eventArgs.Message.GetSerializable<PlayerInputMessage>());
+                        break;
+                    case (ushort)CommandIds.TryPropInput:
+                        HandlePlayerInput(eventArgs.FromConnection.Id, eventArgs.Message.GetSerializable<PlayerInputMessage>());
+                        break;
                 }
             }
             catch (Exception e)
@@ -99,9 +109,51 @@ namespace Mindless.Sandbox.Core.Server
             }
         }
 
+        private void HandlePlayerInput(ushort playerId, PlayerInputMessage playerInputMessage)
+        {
+            if (!clients.TryGetValue(playerId, out var serverClient))
+            {
+                RiptideLogger.Log(LogType.Warning, $"No player exists {playerId} playerId, {playerInputMessage.pad} pad!");
+                return;
+            }
+            serverClient.HandleInput(playerInputMessage.pad, playerInputMessage);
+            Message message = Message.Create(MessageSendMode.Unreliable, ClientRpcIds.PlayerInput);
+            message.Add(playerId);
+            message.Add(playerInputMessage);
+            server.SendToAll(message, playerId);
+        }
+
+        private void RequestProp(ushort playerId, int propId)
+        {
+            if(!clients.TryGetValue(playerId, out var client))
+            {
+                RiptideLogger.Log(LogType.Warning, $"Player {playerId} does not exist");
+                return;
+            }
+            if (!props.TryGetValue(propId, out var prop))
+            {
+                RiptideLogger.Log(LogType.Warning, $"Prop {propId} does not exist");
+                return;
+            }
+            prop.Owner = client;
+        }
+
         private void SpawnProp(ushort playerId, SpawnPropMessage spawnPropMessage)
         {
-            
+            if(props.Count >= ServerSettings.maxProps)
+            {
+                RiptideLogger.Log(LogType.Error, "Max Props reached");
+                return;
+            }
+            var serverProp = new ServerProp(nextPropId, spawnPropMessage.addonPropId, spawnPropMessage.position, spawnPropMessage.rotation, spawnPropMessage.scale)
+            {
+                Owner = clients[playerId]
+            };
+            props.Add(nextPropId, serverProp);
+            nextPropId++;
+            Message message = Message.Create(MessageSendMode.Reliable, ClientRpcIds.SpawnProp);
+            message.Add(serverProp.CreateMessage());
+            server.SendToAll(message);
         }
 
         public void Start(ServerSettings settings)
@@ -112,6 +164,7 @@ namespace Mindless.Sandbox.Core.Server
         }
         public void Stop()
         {
+            nextPropId = 0;
             clients.Clear();
             props.Clear();
             ServerSettings = default;

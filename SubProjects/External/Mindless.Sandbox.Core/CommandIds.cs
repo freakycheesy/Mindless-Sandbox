@@ -5,8 +5,8 @@
         TrySpawnPlayer,
         TryDespawnPlayer,
         TrySpawnProp,
-        TrySendPlayer,
         TryRequestProp,
-        TrySendProp,
+        TryPlayerInput,
+        TryPropInput,
     }
 }

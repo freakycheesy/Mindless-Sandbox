@@ -1,5 +1,7 @@
-﻿using Riptide;
+﻿using Mindless.Sandbox.Core.Messages;
+using Riptide;
 using Riptide.Utils;
+using System;
 using System.Collections.Generic;
 
 namespace Mindless.Sandbox.Core.Server
@@ -33,8 +35,15 @@ namespace Mindless.Sandbox.Core.Server
 
         internal void DeletePlayer(PlayerPad pad)
         {
-            if (!players.ContainsKey(pad)) { RiptideLogger.Log(LogType.Warning, "Player does not exist"); return; }
+            if (!players.ContainsKey(pad)) { RiptideLogger.Log(LogType.Warning, $"Player {pad} {Connection.Id} does not exist"); return; }
             players.Remove(pad);
+        }
+
+        internal void HandleInput(PlayerPad pad, PlayerInputMessage playerInputMessage)
+        {
+            if (!players.TryGetValue(pad, out var player)) { RiptideLogger.Log(LogType.Warning, $"Player {pad} {Connection.Id} does not exist"); return; }
+            player.position = playerInputMessage.position;
+            player.rotation = playerInputMessage.rotation;
         }
     }
 }

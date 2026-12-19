@@ -9,7 +9,7 @@ namespace Mindless.Sandbox.Core.Server
         public readonly int PropId;
         public readonly string AddonPropId;
         public readonly Dictionary<string, string> Data = new Dictionary<string, string>();
-        public ServerPlayer Owner { get; set; }
+        public ServerClient Owner { get; set; }
         public Vector3 Position { get; set; }
         public Quaternion Rotation { get; set; }
         public Vector3 LocalScale { get; set; }
@@ -29,6 +29,7 @@ namespace Mindless.Sandbox.Core.Server
             {
                 propId = PropId,
                 addonPropId = AddonPropId,
+                owner = Owner.Connection.Id,
                 position = Position,
                 rotation = Rotation,
                 scale = LocalScale,

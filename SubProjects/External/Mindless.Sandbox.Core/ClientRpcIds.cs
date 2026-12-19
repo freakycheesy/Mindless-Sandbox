@@ -5,6 +5,7 @@
         SpawnPlayer,
         DespawnPlayer,
         SpawnProp,
-        SendPlayer,
+        PlayerInput,
+        PropInput,
     }
 }
