@@ -2,6 +2,7 @@
 {
     public enum ClientRpcIds : ushort
     {
+        ServerData,
         SpawnPlayer,
         DespawnPlayer,
         SpawnProp,

@@ -8,7 +8,7 @@ namespace Mindless.Sandbox.Core.Server
     {
         public readonly int PropId;
         public readonly string AddonPropId;
-        public readonly Dictionary<string, string> Data = new Dictionary<string, string>();
+        public byte[] Data { get; set; }
         public ServerClient Owner { get; set; }
         public Vector3 Position { get; set; }
         public Quaternion Rotation { get; set; }
