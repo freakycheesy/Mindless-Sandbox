@@ -56,7 +56,7 @@ public class ReadmeEditor : Editor {
 		}
 		else
 		{
-			Debug.Log("Couldn't find a readme");
+			Debug.Log("Couldn't findgames a readme");
 			return null;
 		}
 	}

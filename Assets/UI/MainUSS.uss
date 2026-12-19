@@ -13,7 +13,7 @@
     color: rgb(255, 255, 255);
     -unity-text-outline-width: 0;
     background-image: url("project://database/Assets/UI/UIMask.png?fileID=21300000&guid=90f99e007ced5284c93670bc5c1e1274&type=3#UIMask");
-    -unity-background-image-tint-color: rgb(255, 255, 255);
+    -unity-background-image-tint-color: rgba(255, 255, 255, 0.8);
     background-color: rgba(255, 255, 255, 0);
     border-left-color: rgba(0, 0, 0, 0);
     border-right-color: rgba(0, 0, 0, 0);
@@ -23,8 +23,25 @@
 
 .sidebutton:hover {
     color: rgb(85, 255, 0);
+    filter: drop-shadow(0 0 2 rgb(255, 255, 255));
 }
 
 .sidebutton:active {
     color: rgb(51, 153, 0);
+    filter: drop-shadow(0 0 2 rgba(0, 0, 0, 0.251));
+}
+
+
+
+.colorbutton {
+    color: rgb(255, 255, 255);
+    -unity-font-definition: url("project://database/Assets/Fonts/Tahoma.ttf?fileID=12800000&guid=1d066611c1a558d4385bd55fa2e472da&type=3#Tahoma");
+}
+
+.colorbutton:hover {
+    filter: drop-shadow(0 0 2 rgb(255, 255, 255));
+}
+
+.colorbutton:active {
+    filter: drop-shadow(0 0 2 rgb(0, 0, 0));
 }

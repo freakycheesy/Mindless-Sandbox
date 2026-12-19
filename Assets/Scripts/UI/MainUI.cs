@@ -6,18 +6,18 @@ namespace Mindless.Sandbox.UI
 {
     public class MainUI : MonoBehaviour
     {
-        public static MainUI mainUi;
+        public static MainUI instance;
         public UIDocument document;
         public Button start { get; set; }
-        public Button find { get; set; }
+        public Button findgames { get; set; }
         public Button options { get; set; }
         public Button disconnect { get; set; }
         public Button quit { get; set; }
         private void Awake()
         {
-            if (mainUi) return;
+            if (instance) return;
             DontDestroyOnLoad(gameObject);
-            mainUi = this;
+            instance = this;
             document = GetComponent<UIDocument>();
             InitializeMainMenu();
 
@@ -28,11 +28,13 @@ namespace Mindless.Sandbox.UI
         private void InitializeMainMenu()
         {
             start = document.rootVisualElement.Q("start") as Button;
+            findgames = document.rootVisualElement.Q("findgames") as Button;
+            options = document.rootVisualElement.Q("options") as Button;
             disconnect = document.rootVisualElement.Q("disconnect") as Button;
             quit = document.rootVisualElement.Q("quit") as Button;
             disconnect.visible = false;
             start.clicked += OnStart;
-            find.clicked += OnFind;
+            findgames.clicked += OnFindGames;
             options.clicked += OnOptions;
             disconnect.clicked += OnDisconnect;
             quit.clicked += OnQuit;
@@ -40,7 +42,7 @@ namespace Mindless.Sandbox.UI
         private void OnStart()
         {
         }
-        private void OnFind()
+        private void OnFindGames()
         {
         }
 

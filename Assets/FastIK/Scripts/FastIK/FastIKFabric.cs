@@ -64,7 +64,7 @@ namespace DitzelGames.FastIK
             StartDirectionSucc = new Vector3[ChainLength + 1];
             StartRotationBone = new Quaternion[ChainLength + 1];
 
-            //find root
+            //findgames root
             Root = transform;
             for (var i = 0; i <= ChainLength; i++)
             {
