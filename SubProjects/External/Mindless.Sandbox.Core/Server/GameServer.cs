@@ -218,7 +218,7 @@ namespace Mindless.Sandbox.Core.Server
         public void Start(ServerSettings settings)
         {
             Stop();
-            server.Start((ushort)settings.port, (ushort)settings.maxPlayers);
+            server.Start((ushort)settings.port, (ushort)settings.maxPlayers, 0, false);
             ServerSettings = settings;
         }
         public void Stop()
