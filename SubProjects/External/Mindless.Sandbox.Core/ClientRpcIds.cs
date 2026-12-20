@@ -8,5 +8,6 @@
         SpawnProp,
         PlayerInput,
         PropInput,
+        PropRpc,
     }
 }

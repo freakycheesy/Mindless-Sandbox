@@ -8,5 +8,6 @@
         TryRequestProp,
         TryPlayerInput,
         TryPropInput,
+        TryPropRpc,
     }
 }

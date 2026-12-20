@@ -1,4 +1,6 @@
 using JamesFrowen.SimpleWeb;
+using Mindless.Sandbox.Core;
+using Mindless.Sandbox.Core.Messages;
 using Mindless.Sandbox.Core.Server;
 using Riptide;
 using Riptide.Transports;
@@ -6,6 +8,7 @@ using Riptide.Transports.Offline;
 using Riptide.Transports.WebSockets;
 using System;
 using UnityEngine;
+using Message = Riptide.Message;
 
 namespace Mindless.Sandbox
 {
@@ -51,6 +54,13 @@ namespace Mindless.Sandbox
         {
             GameServer.Start(serverSettings);
             client.Connect($"127.0.0.1:{serverSettings.port}");
+        }
+
+        public void SendPropRpc(int propId, byte rpc, bool reliable, object[] objects)
+        {
+            Message message = Message.Create(reliable ? MessageSendMode.Reliable : MessageSendMode.Unreliable, CommandIds.TryPropRpc);
+            message.Add(new PropRpcMessage() { propId = propId, rpc = rpc, rpcData = JsonUtility.ToJson(objects) });
+            client.Send(message);
         }
     }
 }

@@ -15,6 +15,7 @@ MonoBehaviour:
   id: cheesy.MindlessSandbox
   addonAuthor: cheesy
   addonName: MindlessSandbox
-  props: []
+  props:
+  - {fileID: 11400000, guid: 01993303907c4154ebbb488d83d98d41, type: 2}
   levels:
   - {fileID: 11400000, guid: ca58e181f73321242aca3285e1e79665, type: 2}

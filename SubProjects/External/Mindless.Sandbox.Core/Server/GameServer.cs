@@ -89,6 +89,9 @@ namespace Mindless.Sandbox.Core.Server
                     case (ushort)CommandIds.TryPropInput:
                         HandlePropInput(eventArgs.FromConnection.Id, eventArgs.Message.GetSerializable<PropInputMessage>());
                         break;
+                    case (ushort)CommandIds.TryPropRpc:
+                        HandlePropRpc(eventArgs.Message.GetSerializable<PropInputMessage>());
+                        break;
                 }
             }
             catch (Exception e)
@@ -96,6 +99,14 @@ namespace Mindless.Sandbox.Core.Server
                 RiptideLogger.Log(LogType.Error, $"OnMessage Error {e.Message}");
             }
         }
+
+        private void HandlePropRpc(PropInputMessage propInputMessage)
+        {
+            Message message = Message.Create(MessageSendMode.Reliable, ClientRpcIds.PropRpc);
+            message.Add(propInputMessage);
+            server.SendToAll(message);
+        }
+
         private void SpawnPlayer(ushort playerId, SpawnPlayerMessage spawnMessage)
         {
             if (!clients.TryGetValue(playerId, out var serverClient))
