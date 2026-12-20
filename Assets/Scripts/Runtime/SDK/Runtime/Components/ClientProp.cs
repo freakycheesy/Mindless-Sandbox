@@ -1,3 +1,4 @@
+using Mindless.Sandbox.Core.Messages;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -27,7 +28,7 @@ namespace Mindless.Sandbox.SDK
         {
             if (!rpcs.ContainsKey(rpc))
             {
-                Debug.LogError($"Rpc {rpc} does not exist", this);
+                Debug.LogWarning($"Rpc {rpc} does not exist", this);
                 return;
             }
             GameApplication.GameClient.SendPropRpc(PropId, rpc, reliable, objects);
@@ -40,6 +41,14 @@ namespace Mindless.Sandbox.SDK
             if (!overrideTransform) overrideTransform = transform;
         }
 
-        
+        internal void HandleRpc(PropRpcMessage rpcMessage)
+        {
+            if (!rpcs.TryGetValue(rpcMessage.rpc, out var rpcCallback))
+            {
+                Debug.LogWarning($"Rpc {rpcMessage.rpc} does not exist", this);
+                return;
+            }
+            rpcCallback.DynamicInvoke(JsonUtility.FromJson<object[]>(rpcMessage.rpcData));
+        }
     }
 }

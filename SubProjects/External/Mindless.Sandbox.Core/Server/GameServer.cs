@@ -6,6 +6,8 @@ using Riptide.Transports.WebSockets;
 using Riptide.Utils;
 using System;
 using System.Collections.Generic;
+using UnityEngine;
+using LogType = Riptide.Utils.LogType;
 using Message = Riptide.Message;
 
 namespace Mindless.Sandbox.Core.Server
@@ -212,7 +214,7 @@ namespace Mindless.Sandbox.Core.Server
                 RiptideLogger.Log(LogType.Error, "Max Props reached");
                 return;
             }
-            var serverProp = new ServerProp(nextPropId, spawnPropMessage.addonPropId, spawnPropMessage.position, spawnPropMessage.rotation, spawnPropMessage.scale)
+            var serverProp = new ServerProp(nextPropId, spawnPropMessage.addonPropId, spawnPropMessage.position, spawnPropMessage.rotation, Vector3.one)
             {
                 Owner = clients[playerId]
             };
@@ -231,7 +233,7 @@ namespace Mindless.Sandbox.Core.Server
         public void Start(ServerSettings settings)
         {
             Stop();
-            server.Start((ushort)settings.port, (ushort)settings.maxPlayers, 0, false);
+            server.Start(settings.port, settings.maxPlayers, 0, false);
             ServerSettings = settings;
         }
         public void Stop()

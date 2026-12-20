@@ -14,7 +14,7 @@ namespace Mindless.Sandbox.UI
         private bool startEnabled;
         public VisualTreeAsset levelWidgetTemplate;
         public string selectedLevel;
-        public StartGameParams startGameParams;
+        public StartGameParams startGameParams = StartGameParams.CreateDefault();
         void Start()
         {
             mainUI = MainUI.instance;
@@ -33,6 +33,7 @@ namespace Mindless.Sandbox.UI
 
         private void StartGame()
         {
+            startGameParams.serverSettings.levelId = selectedLevel;
             GameApplication.StartNewGame(startGameParams);
         }
 

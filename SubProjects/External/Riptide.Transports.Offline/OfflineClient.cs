@@ -9,7 +9,8 @@ namespace Riptide.Transports.Offline
         internal OfflineConnection myConnection { get; private set; }
         public OfflineClient(OfflineServer server)
         {
-            Server.Client = this;
+            server.Client = this;
+            Server = server;
         }
 
         public event EventHandler Connected;

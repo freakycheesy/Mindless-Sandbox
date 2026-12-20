@@ -15,48 +15,23 @@ MonoBehaviour:
   m_GroupName: cheesy.MindlessSandbox
   m_GUID: 74b7274831690da4a9bf9a588d1ef14a
   m_SerializeEntries:
-  - m_GUID: 0c764a91fd017d04794c7adef96be340
-    m_Address: Assets/Addons/cheesy/MindlessSandbox/Levels/sb_finalmap.unity
+  - m_GUID: 01993303907c4154ebbb488d83d98d41
+    m_Address: cheesy.MindlessSandbox.Props.BouncyBall
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 1dea04a011076e24e981e0667557fe47
-    m_Address: Assets/Addons/cheesy/MindlessSandbox/Levels/sb_nightmaze.unity
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 22280d6f713a2fd468e9e10e2530bbdf
-    m_Address: Assets/Addons/cheesy/MindlessSandbox/Levels/dm_finalmap.unity
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 53d3788025a54974f8ec4fbe22f8c521
-    m_Address: Assets/Addons/cheesy/MindlessSandbox/Levels/sb_the_void.unity
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 5521ba22bd38d094f9ab6e926cb46e1f
-    m_Address: Assets/Addons/cheesy/MindlessSandbox/Levels/dm_nightmaze.unity
+  - m_GUID: 809f43ef3196134438222e79401ff700
+    m_Address: demo_test
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 98b28ac786096164a832a790e97cfe39
-    m_Address: Assets/Addons/cheesy/MindlessSandbox/cheesy.MindlessSandbox.asset
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 9fc0d4010bbf28b4594072e72b8655ab
-    m_Address: Assets/Addons/cheesy/MindlessSandbox/Levels/sb_playground.unity
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: c0bbd31acaeca434ba78d881afe56118
-    m_Address: Assets/Addons/cheesy/MindlessSandbox/Levels/sb_og_playground.unity
+    m_Address: cheesy
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ca58e181f73321242aca3285e1e79665
-    m_Address: Assets/Addons/cheesy/MindlessSandbox/cheesy.MindlessSandbox.sb_playground.asset
+    m_Address: cheesy.MindlessSandbox
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

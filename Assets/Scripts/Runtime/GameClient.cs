@@ -3,7 +3,6 @@ using Mindless.Sandbox.Core;
 using Mindless.Sandbox.Core.Messages;
 using Mindless.Sandbox.Core.Server;
 using Riptide;
-using Riptide.Transports;
 using Riptide.Transports.Offline;
 using Riptide.Transports.WebSockets;
 using System;
@@ -17,14 +16,15 @@ namespace Mindless.Sandbox
         public Client client { get; private set; }
         public GameServer GameServer { get; private set; }
         private TcpConfig tcpConfig = new TcpConfig(true, 5000, 20000);
-        private void Awake()
+        public void Initialize()
         {
             DontDestroyOnLoad(gameObject);
 
-            GameServer = new(tcpConfig, SslConfigLoader.Load(false, "", System.Security.Authentication.SslProtocols.None));
+            GameServer = new GameServer(tcpConfig, SslConfigLoader.Load(false, "", System.Security.Authentication.SslProtocols.None));
             client = new Client("Mindless Sandbox Client");
             OfflineMode();
         }
+
         public (OfflineServer, OfflineClient) OfflineMode()
         {
             var offlineServer = GameServer.OfflineMode();
@@ -60,6 +60,26 @@ namespace Mindless.Sandbox
         {
             Message message = Message.Create(reliable ? MessageSendMode.Reliable : MessageSendMode.Unreliable, CommandIds.TryPropRpc);
             message.Add(new PropRpcMessage() { propId = propId, rpc = rpc, rpcData = JsonUtility.ToJson(objects) });
+            client.Send(message);
+        }
+
+        [MessageHandler((ushort)ClientRpcIds.PropRpc)]
+        protected static void HandlePropRpc(Message message)
+        {
+            var rpcMessage = message.GetSerializable<PropRpcMessage>();
+            if(GameApplication.LevelScene) GameApplication.LevelScene.HandleRpc(rpcMessage);
+        }
+        [MessageHandler((ushort)ClientRpcIds.SpawnProp)]
+        protected static void HandleSpawnProp(Message message)
+        {
+            var spawnMessage = message.GetSerializable<SpawnPropMessage>();
+            GameApplication.SpawnProp(spawnMessage.propId, spawnMessage.addonPropId, spawnMessage.position, spawnMessage.rotation);
+        }
+        public void RequestSpawnProp(string propId, Vector3 position, Quaternion rotation)
+        {
+            Message message = Message.Create(MessageSendMode.Reliable, CommandIds.TrySpawnProp);
+            SpawnPropMessage spawnPropMessage = new() { addonPropId = propId, position = position, rotation = rotation, owner = client.Id };
+            message.Add(spawnPropMessage);
             client.Send(message);
         }
     }

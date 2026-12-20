@@ -1,4 +1,6 @@
 using Mindless.Sandbox.SDK;
+using Riptide.Utils;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -11,6 +13,7 @@ namespace Mindless.Sandbox
 {
     public static class GameApplication
     {
+        public static LevelScene LevelScene { get; internal set; }
         public static GameClient GameClient { get; private set; }
         public static bool InGame { get; private set; } = false;
         public static string Level { get; private set; } = string.Empty;
@@ -20,11 +23,13 @@ namespace Mindless.Sandbox
         public readonly static Dictionary<string, AddonProp> Props = new();
         public readonly static string AddonsPath = Path.Combine(Application.persistentDataPath, "Addons");
 
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterAssembliesLoaded)]
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void OnStartApp()
         {
             Directory.CreateDirectory(AddonsPath);
+            RiptideLogger.Initialize(Debug.Log, Debug.Log, Debug.LogWarning, Debug.LogError, false);
             GameClient = new GameObject("Game Client").AddComponent<GameClient>();
+            GameClient.Initialize();
             GameAddons.Clear();
             Addons.Clear();
             Levels.Clear();
@@ -63,7 +68,8 @@ namespace Mindless.Sandbox
         public static void LoadLevel(string id) => LoadLevel(Levels[id]);
         public static void LoadLevel(AddonLevel level)
         {
-            Addressables.LoadSceneAsync(level.sceneReference);
+            Level = level.id;
+            Addressables.LoadSceneAsync(level.AssetReference);
         }
         private static void OnLoadAddon(Addon addon)
         {
@@ -102,6 +108,29 @@ namespace Mindless.Sandbox
             GameClient.Listen(startParams.serverSettings);
             LoadLevel(startParams.serverSettings.levelId);
         }
+        public static void RequestSpawnProp(AddonProp prop, Vector3 position, Quaternion rotation) => RequestSpawnProp(prop.id, position, rotation);
+        public static void RequestSpawnProp(string propId, Vector3 position, Quaternion rotation)
+        {
+            GameClient.RequestSpawnProp(propId, position, rotation);
+        }
+        public static void SpawnProp(int propId, string addonPropId, Vector3 position, Quaternion rotation, Action<ClientProp> onSpawned = null) => SpawnProp(propId, Props[addonPropId], position, rotation, onSpawned);
+
+        public static async void SpawnProp(int propId, AddonProp addonProp, Vector3 position, Quaternion rotation, Action<ClientProp> onSpawned = null)
+        {
+            var operation = Addressables.InstantiateAsync(addonProp.AssetReference, position, rotation);
+            await operation.Task;
+            if (!operation.IsDone)
+            {
+                Debug.LogError($"Could not spawn prop {addonProp.id} with id {propId}");
+                return;
+            }
+            var prop = operation.Result.GetComponent<ClientProp>();
+            prop.PropId = propId;
+            prop.AddonPropId = addonProp.id;
+            if (LevelScene) LevelScene.RegisterProp(prop);
+            onSpawned.Invoke(prop);
+        }
+
         public static void Disconnect()
         {
             InGame = false;

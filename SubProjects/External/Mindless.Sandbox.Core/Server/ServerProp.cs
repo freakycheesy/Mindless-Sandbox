@@ -32,7 +32,6 @@ namespace Mindless.Sandbox.Core.Server
                 owner = Owner.Connection.Id,
                 position = Position,
                 rotation = Rotation,
-                scale = LocalScale,
             };
         }
     }

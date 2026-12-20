@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: cheesy.MindlessSandbox.Props.BouncyBall
   m_EditorClassIdentifier: Mindless.Sandbox.SDK::Mindless.Sandbox.SDK.AddonProp
   id: cheesy.MindlessSandbox.Props.BouncyBall
-  propName: 
+  propName: Bouncy Ball
   prefabReference:
-    m_AssetGUID: 
+    m_AssetGUID: 301401c3c9720ab45ad1931f4ac15f90
     m_SubObjectName: 
     m_SubObjectType: 
     m_SubObjectGUID: 

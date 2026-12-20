@@ -6,26 +6,42 @@ namespace Mindless.Sandbox.Core.Server
     [Serializable]
     public struct ServerSettings : IMessageSerializable
     {
-        public int port;
-        public int maxPlayers;
+        public ushort port;
+        public ushort maxPlayers;
 
         public string levelId;
         public string[] addons;
 
-        public int maxAmmo;
-        public int maxProps;
+        public ushort maxAmmo;
+        public ushort maxProps;
         public bool pvp;
         public bool godMode;
         public bool weaponsOnSpawn;
 
+        public static ServerSettings CreateDefault()
+        {
+            return new ServerSettings()
+            {
+                port = 25000,
+                addons = Array.Empty<string>(),
+                maxAmmo = 9999,
+                maxPlayers = 32,
+                maxProps = 100,
+                godMode = false,
+                pvp = true,
+                levelId = "cheesy.MindlessSandbox.Levels.sb_playground",
+                weaponsOnSpawn = true,
+            };
+        }
+
         public void Deserialize(Message message)
         {
             //port = message.GetInt();
-            maxPlayers = message.GetInt();
+            maxPlayers = message.GetUShort();
             addons = message.GetStrings();
             levelId = message.GetString();
-            maxAmmo = message.GetInt();
-            maxProps = message.GetInt();
+            maxAmmo = message.GetUShort();
+            maxProps = message.GetUShort();
             pvp = message.GetBool();
             godMode = message.GetBool();
             weaponsOnSpawn = message.GetBool();

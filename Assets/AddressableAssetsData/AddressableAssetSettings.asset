@@ -15,7 +15,7 @@ MonoBehaviour:
   m_DefaultGroup: ad8c1d96e321585458865faf14bded6e
   m_currentHash:
     serializedVersion: 2
-    Hash: 8f597744c350f8f148141cc28fc2ac59
+    Hash: 62836ef5a7d360fa055549c384e2db81
   m_ExtractTypeTreeData: 0
   m_DisableWriteTypeTree: 0
   m_OptimizeCatalogSize: 0
@@ -66,6 +66,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 46c3053c1fd0b664199ee72c4d9eb01a, type: 2}
   - {fileID: 11400000, guid: 5ca7d8addfdd1a742ac8329378baa615, type: 2}
   - {fileID: 11400000, guid: fc37440d1ea6e3b4382e38dd2f0bf5c1, type: 2}
+  - {fileID: 11400000, guid: ac6af4174d329f44db62724163cccc67, type: 2}
   m_BuildSettings:
     m_LogResourceManagerExceptions: 1
     m_BundleBuildPath: Temp/com.unity.addressables/AssetBundles

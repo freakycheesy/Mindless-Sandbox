@@ -10,14 +10,19 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
-  m_Name: cheesy.MindlessSandbox.Levels
+  m_Name: cheesy.MindlessSandbox.Prefabs
   m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
-  m_GroupName: Packed Assets
-  m_GUID: b96552ab8e2970e40b8d7710d2ecc508
-  m_SerializeEntries: []
+  m_GroupName: cheesy.MindlessSandbox.Prefabs
+  m_GUID: ede373819eaf6464caf1e52b12e8cbcc
+  m_SerializeEntries:
+  - m_GUID: 301401c3c9720ab45ad1931f4ac15f90
+    m_Address: BouncyBall
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: a3d5c85ab2482114c925ee786eb53f76, type: 2}
   m_SchemaSet:
     m_Schemas:
-    - {fileID: 11400000, guid: e78b54ef656dbe848b23dbc289c37556, type: 2}
-    - {fileID: 11400000, guid: 66fd15f1b0478624aae1a0794ed491e7, type: 2}
+    - {fileID: 11400000, guid: cffccde72ce9ec74fa7cefd6f7bf59e5, type: 2}
+    - {fileID: 11400000, guid: 49eb02edae41af44cacb8951997c9f53, type: 2}
