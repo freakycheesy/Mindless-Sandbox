@@ -1,6 +1,6 @@
 {
-    "name": "old",
-    "rootNamespace": "old",
+    "name": "Unused",
+    "rootNamespace": "",
     "references": [
         "GUID:57c32fc907df0f54e8e6e8f0d2488336",
         "GUID:75469ad4d38634e559750d17036d5f7c",

@@ -103,7 +103,7 @@ namespace Mindless.Sandbox
         public static void StartNewGame(StartGameParams startParams)
         {
             if (startParams.online) GameClient.WebMode();
-            else GameClient.OfflineMode();
+            else GameClient.LocalMode();
 
             GameClient.Listen(startParams.serverSettings);
             LoadLevel(startParams.serverSettings.levelId);

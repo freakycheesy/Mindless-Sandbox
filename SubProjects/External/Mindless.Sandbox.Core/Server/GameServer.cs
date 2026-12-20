@@ -38,11 +38,11 @@ namespace Mindless.Sandbox.Core.Server
             return webServer;
         }
 
-        public OfflineServer OfflineMode()
+        public LocalServer LocalMode()
         {
-            OfflineServer offlineServer = new OfflineServer();
-            server.ChangeTransport(offlineServer);
-            return offlineServer;
+            LocalServer localServer = new LocalServer();
+            server.ChangeTransport(localServer);
+            return localServer;
         }
 
         private void OnConnected(object sender, ServerConnectedEventArgs e)

@@ -22,15 +22,15 @@ namespace Mindless.Sandbox
 
             GameServer = new GameServer(tcpConfig, SslConfigLoader.Load(false, "", System.Security.Authentication.SslProtocols.None));
             client = new Client("Mindless Sandbox Client");
-            OfflineMode();
+            LocalMode();
         }
 
-        public (OfflineServer, OfflineClient) OfflineMode()
+        public (LocalServer, LocalClient) LocalMode()
         {
-            var offlineServer = GameServer.OfflineMode();
-            OfflineClient offlineClient = new OfflineClient(offlineServer);
-            client.ChangeTransport(offlineClient);
-            return (offlineServer, offlineClient);
+            var localServer = GameServer.LocalMode();
+            LocalClient localClient = new LocalClient(localServer);
+            client.ChangeTransport(localClient);
+            return (localServer, localClient);
         }
         public (WebServer, WebClient) WebMode()
         {
