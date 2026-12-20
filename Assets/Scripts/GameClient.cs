@@ -4,6 +4,7 @@ using Riptide;
 using Riptide.Transports;
 using Riptide.Transports.Offline;
 using Riptide.Transports.WebSockets;
+using System;
 using UnityEngine;
 
 namespace Mindless.Sandbox
@@ -19,22 +20,21 @@ namespace Mindless.Sandbox
 
             GameServer = new(tcpConfig, SslConfigLoader.Load(false, "", System.Security.Authentication.SslProtocols.None));
             client = new Client("Mindless Sandbox Client");
-            SwitchToOfflineClient();
+            OfflineMode();
         }
-        public void SwitchToOfflineClient()
+        public (OfflineServer, OfflineClient) OfflineMode()
         {
-            OfflineServer offlineServer = new OfflineServer();
-            GameServer.server.ChangeTransport((IServer)(object)offlineServer);
-
+            var offlineServer = GameServer.OfflineMode();
             OfflineClient offlineClient = new OfflineClient(offlineServer);
             client.ChangeTransport(offlineClient);
+            return (offlineServer, offlineClient);
         }
-        public void SwitchToWebClient()
+        public (WebServer, WebClient) WebMode()
         {
-            GameServer.SwitchToWebServer();
-
+            var webServer = GameServer.WebMode();
             WebClient webClient = new(tcpConfig, false);
             client.ChangeTransport(webClient);
+            return (webServer, webClient);
         }
         private void Update()
         {
@@ -45,6 +45,12 @@ namespace Mindless.Sandbox
         public void Disconnect()
         {
             client.Disconnect();
+        }
+
+        public void Listen(ServerSettings serverSettings)
+        {
+            GameServer.Start(serverSettings);
+            client.Connect($"127.0.0.1:{serverSettings.port}");
         }
     }
 }

@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c0481f86c1f52054fbce6ee2cf60a939, type: 3}
-  m_Name: cheesy.MindlessSandbox.sb_playground
+  m_Name: cheesy.MindlessSandbox.Levels.sb_playground
   m_EditorClassIdentifier: Mindless.Sandbox.SDK::Mindless.Sandbox.SDK.AddonLevel
-  id: cheesy.MindlessSandbox.sb_playground
+  id: cheesy.MindlessSandbox.Levels.sb_playground
   levelName: sb_playground
   levelIcon: {fileID: 21300000, guid: db95289ad31a63141ba067c2ffa3e605, type: 3}
   sceneReference:

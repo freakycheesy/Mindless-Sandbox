@@ -1,4 +1,5 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/MainUSS.uss?fileID=7433441132597879392&amp;guid=17a0aa738e8c0c943ab9c2ab948a164a&amp;type=3#MainUSS"/>
     <ui:Label text="loading..." name="currentTask" style="-unity-text-align: middle-center; font-size: 100px; -unity-font-definition: url(&quot;project://database/Assets/Fonts/Tahoma.ttf?fileID=12800000&amp;guid=1d066611c1a558d4385bd55fa2e472da&amp;type=3#Tahoma&quot;); color: rgb(255, 255, 255); width: 100%; height: 100%; position: absolute;"/>
     <ui:ProgressBar value="22" title="" name="currentBar" style="width: 100%; bottom: 0; position: absolute;"/>
 </ui:UXML>

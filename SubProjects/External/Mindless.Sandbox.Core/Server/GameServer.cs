@@ -29,16 +29,18 @@ namespace Mindless.Sandbox.Core.Server
             server.MessageReceived += OnMessage;
         }
 
-        public void SwitchToWebServer()
+        public WebServer WebMode()
         {
             WebServer webServer = new WebServer(TcpConfig, SslConfig);
             server.ChangeTransport(webServer);
+            return webServer;
         }
 
-        public void SwitchToOfflineServer()
+        public OfflineServer OfflineMode()
         {
             OfflineServer offlineServer = new OfflineServer();
             server.ChangeTransport(offlineServer);
+            return offlineServer;
         }
 
         private void OnConnected(object sender, ServerConnectedEventArgs e)

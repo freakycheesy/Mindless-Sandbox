@@ -66,10 +66,6 @@
     max-height: 180px;
 }
 
-
-
-
-
 .popin {
     transition-duration: 0.5s;
     visibility: visible;
@@ -101,4 +97,9 @@
     -unity-font-definition: url("project://database/Assets/Fonts/Tahoma.ttf?fileID=12800000&guid=1d066611c1a558d4385bd55fa2e472da&type=3#Tahoma");
     -unity-background-image-tint-color: rgb(170, 255, 128);
     color: rgb(255, 255, 255);
+}
+
+#currentBar {
+    background-color: rgb(0, 255, 22);
+    -unity-background-image-tint-color: rgb(0, 255, 13);
 }

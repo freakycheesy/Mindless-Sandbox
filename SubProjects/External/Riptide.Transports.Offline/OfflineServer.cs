@@ -14,9 +14,9 @@ namespace Riptide.Transports.Offline
         public void Close(Connection connection)
         {
             if (!isRunning) return;
-            if(connection == Client.myConnection)
+            if(connection == Client?.myConnection)
             {
-                Client.Disconnect();
+                Client?.Disconnect();
             }
         }
 
@@ -28,6 +28,7 @@ namespace Riptide.Transports.Offline
         public void Shutdown()
         {
             isRunning = false;
+            Client?.Disconnect();
         }
 
         public void Start(ushort port)
@@ -39,7 +40,7 @@ namespace Riptide.Transports.Offline
         protected internal override void Send(byte[] dataBuffer, int amount)
         {
             if (!isRunning) return;
-            Client.OnData(dataBuffer, amount);
+            Client?.OnData(dataBuffer, amount);
         }
 
         internal void OnData(byte[] dataBuffer, int amount, Connection fromConnection)

@@ -21,7 +21,7 @@ namespace Riptide.Transports.Offline
         {
             connectError = "There should not be any errors";
             connection = myConnection = new OfflineConnection(this);
-            Server.OnConnect(myConnection);
+            Server?.OnConnect(myConnection);
             Connected?.Invoke(this, EventArgs.Empty);
             isConnected = true;
             return true;
@@ -29,7 +29,7 @@ namespace Riptide.Transports.Offline
 
         public void Disconnect()
         {
-            Server.OnDisconnect(myConnection);
+            Server?.OnDisconnect(myConnection);
             isConnected = false;
         }
 
@@ -40,7 +40,7 @@ namespace Riptide.Transports.Offline
         protected internal override void Send(byte[] dataBuffer, int amount)
         {
             if (!isConnected) return;
-            Server.OnData(dataBuffer, amount, myConnection);
+            Server?.OnData(dataBuffer, amount, myConnection);
         }
 
         internal void OnData(byte[] dataBuffer, int amount)

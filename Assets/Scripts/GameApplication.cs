@@ -1,6 +1,4 @@
 using Mindless.Sandbox.SDK;
-using Riptide;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -8,6 +6,7 @@ using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.AddressableAssets.ResourceLocators;
 using UnityEngine.ResourceManagement.AsyncOperations;
+
 namespace Mindless.Sandbox
 {
     public static class GameApplication
@@ -97,10 +96,10 @@ namespace Mindless.Sandbox
         }
         public static void StartNewGame(StartGameParams startParams)
         {
-            if (startParams.online) GameClient.SwitchToWebClient();
-            else GameClient.SwitchToOfflineClient();
+            if (startParams.online) GameClient.WebMode();
+            else GameClient.OfflineMode();
 
-            GameClient.GameServer.Start(startParams.serverSettings);
+            GameClient.Listen(startParams.serverSettings);
             LoadLevel(startParams.serverSettings.levelId);
         }
         public static void Disconnect()
