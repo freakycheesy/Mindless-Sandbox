@@ -4,10 +4,9 @@
   <Project Path="Assembly-CSharp.csproj" />
   <Project Path="PhotonUnityNetworking.csproj" />
   <Project Path="Unity.PlayerPrefsEditor.Editor.csproj" />
-  <Project Path="Unused.csproj" />
+  <Project Path="Mindless.Sandbox.csproj" />
   <Project Path="PhotonUnityNetworking.Utilities.csproj" />
   <Project Path="SimpleWebTransport.csproj" />
-  <Project Path="Mindless.Sandbox.csproj" />
   <Project Path="Unity.XR.Interaction.Toolkit.Samples.StarterAssets.csproj" />
   <Project Path="PhotonChat.csproj" />
   <Project Path="Riptide.Transports.WebSockets.csproj" />

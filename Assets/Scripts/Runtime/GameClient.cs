@@ -14,8 +14,7 @@ namespace Mindless.Sandbox
     public class GameClient : MonoBehaviour
     {
         public Client client { get; private set; }
-        public GameServer GameServer { get; private set; }
-        private TcpConfig tcpConfig = new TcpConfig(true, 5000, 20000);
+        public TcpConfig TcpConfig = new TcpConfig(true, 5000, 20000);
         public void Initialize()
         {
             DontDestroyOnLoad(gameObject);
@@ -67,7 +66,7 @@ namespace Mindless.Sandbox
         protected static void HandlePropRpc(Message message)
         {
             var rpcMessage = message.GetSerializable<PropRpcMessage>();
-            if(GameApplication.LevelScene) GameApplication.LevelScene.HandleRpc(rpcMessage);
+            if(GameApplication.Level.Scene) GameApplication.Level.Scene.HandleRpc(rpcMessage);
         }
         [MessageHandler((ushort)ClientRpcIds.SpawnProp)]
         protected static void HandleSpawnProp(Message message)

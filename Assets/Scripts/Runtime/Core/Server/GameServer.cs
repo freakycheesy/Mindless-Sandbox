@@ -1,5 +1,6 @@
 ﻿using JamesFrowen.SimpleWeb;
 using Mindless.Sandbox.Core.Messages;
+using Mindless.Sandbox.SDK;
 using Riptide;
 using Riptide.Transports.Offline;
 using Riptide.Transports.WebSockets;
@@ -12,19 +13,24 @@ using Message = Riptide.Message;
 
 namespace Mindless.Sandbox.Core.Server
 {
-    public class GameServer
+    public class GameServer : MonoBehaviour
     {
+        public static GameServer Instance { get; set; }
         public Riptide.Server server { get; set; }
         public Dictionary<ushort, ServerClient> clients = new Dictionary<ushort, ServerClient>();
         public int nextPropId = 0;
-        public Dictionary<int, ServerProp> props = new Dictionary<int, ServerProp>();
         public ServerSettings ServerSettings { get; set; }
-        public readonly TcpConfig TcpConfig;
-        public readonly SslConfig SslConfig;
+        public TcpConfig TcpConfig = new TcpConfig(true, 5000, 20000);
+        public SslConfig SslConfig { get; set; }
         public GameServer(TcpConfig tcpConfig, SslConfig sslConfig)
         {
             TcpConfig = tcpConfig;
             SslConfig = sslConfig;
+
+        }
+
+        private void Awake()
+        {
             server = new Riptide.Server("Mindless Sandbox Server");
             server.ClientConnected += OnConnected;
             server.ClientDisconnected += OnDisconnected;
@@ -57,9 +63,9 @@ namespace Mindless.Sandbox.Core.Server
                     SpawnPlayerOnClient(client.Key, new SpawnPlayerMessage(player.Value.Pad));
                 }
             }
-            foreach(var prop in props)
+            foreach(var prop in GameApplication.Level.Scene.SpawnedProps.Values)
             {
-                SpawnPropOnClient(prop.Value);
+                SpawnPropOnClient(prop);
             }
         }
         private void OnDisconnected(object sender, ServerDisconnectedEventArgs e)
@@ -214,7 +220,7 @@ namespace Mindless.Sandbox.Core.Server
                 RiptideLogger.Log(LogType.Error, "Max Props reached");
                 return;
             }
-            var serverProp = new ServerProp(nextPropId, spawnPropMessage.addonPropId, spawnPropMessage.position, spawnPropMessage.rotation, Vector3.one)
+            var serverProp = new GameProp(nextPropId, spawnPropMessage.addonPropId, spawnPropMessage.position, spawnPropMessage.rotation, Vector3.one)
             {
                 Owner = clients[playerId]
             };
@@ -223,7 +229,7 @@ namespace Mindless.Sandbox.Core.Server
             SpawnPropOnClient(serverProp);
         }
 
-        private void SpawnPropOnClient(ServerProp serverProp)
+        private void SpawnPropOnClient(GameProp serverProp)
         {
             Message message = Message.Create(MessageSendMode.Reliable, ClientRpcIds.SpawnProp);
             message.Add(serverProp.CreateMessage());

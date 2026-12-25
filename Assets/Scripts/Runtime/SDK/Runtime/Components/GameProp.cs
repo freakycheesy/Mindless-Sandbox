@@ -1,15 +1,18 @@
 using Mindless.Sandbox.Core.Messages;
+using Mindless.Sandbox.Core.Server;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace Mindless.Sandbox.SDK
 {
-    public class ClientProp : MonoBehaviour
+    public class GameProp : MonoBehaviour
     {
         public int PropId { get; set; }
         public byte[] Data { get; set; }
         public string AddonPropId { get; set; }
+        public ServerClient Owner { get; set; }
         public Transform Transform => overrideTransform;
 
         [SerializeField]
@@ -49,6 +52,17 @@ namespace Mindless.Sandbox.SDK
                 return;
             }
             rpcCallback.DynamicInvoke(JsonUtility.FromJson<object[]>(rpcMessage.rpcData));
+        }
+
+        public SpawnPropMessage CreateMessage()
+        {
+            return new SpawnPropMessage
+            {
+                propId = PropId,
+                addonPropId = AddonPropId,
+                position = Transform.position,
+                rotation = Transform.rotation,
+            };
         }
     }
 }

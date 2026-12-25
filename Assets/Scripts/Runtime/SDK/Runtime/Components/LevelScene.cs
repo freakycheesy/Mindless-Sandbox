@@ -1,5 +1,4 @@
 using Mindless.Sandbox.Core.Messages;
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,8 +6,9 @@ namespace Mindless.Sandbox.SDK
 {
     public class LevelScene : MonoBehaviour
     {
-        public ClientProp[] sceneProps;
-        public readonly Dictionary<int, ClientProp> SpawnedProps = new();
+        public Camera levelPreview;
+        public GameProp[] sceneProps;
+        public readonly Dictionary<int, GameProp> SpawnedProps = new();
 
         private void Awake()
         {
@@ -25,7 +25,7 @@ namespace Mindless.Sandbox.SDK
             prop.HandleRpc(rpcMessage);
         }
 
-        public void RegisterProp(ClientProp prop)
+        public void RegisterProp(GameProp prop)
         {
             SpawnedProps.Add(prop.PropId, prop);
         }

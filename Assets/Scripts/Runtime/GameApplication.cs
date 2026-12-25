@@ -1,3 +1,4 @@
+using Mindless.Sandbox.Core.Server;
 using Mindless.Sandbox.SDK;
 using Riptide.Utils;
 using System;
@@ -13,10 +14,10 @@ namespace Mindless.Sandbox
 {
     public static class GameApplication
     {
-        public static LevelScene LevelScene { get; internal set; }
+        public static GameServer GameServer { get; private set; }
         public static GameClient GameClient { get; private set; }
         public static bool InGame { get; private set; } = false;
-        public static string Level { get; private set; } = string.Empty;
+        public static GameLevel Level { get; private set; } = new GameLevel();
         public readonly static Dictionary<string, Addon> GameAddons = new();
         public readonly static Dictionary<string, Addon> Addons = new();
         public readonly static Dictionary<string, AddonLevel> Levels = new();
@@ -68,7 +69,7 @@ namespace Mindless.Sandbox
         public static void LoadLevel(string id) => LoadLevel(Levels[id]);
         public static void LoadLevel(AddonLevel level)
         {
-            Level = level.id;
+            Level.Id = level.id;
             Addressables.LoadSceneAsync(level.AssetReference);
         }
         private static void OnLoadAddon(Addon addon)
@@ -113,9 +114,9 @@ namespace Mindless.Sandbox
         {
             GameClient.RequestSpawnProp(propId, position, rotation);
         }
-        public static void SpawnProp(int propId, string addonPropId, Vector3 position, Quaternion rotation, Action<ClientProp> onSpawned = null) => SpawnProp(propId, Props[addonPropId], position, rotation, onSpawned);
+        public static void SpawnProp(int propId, string addonPropId, Vector3 position, Quaternion rotation, Action<GameProp> onSpawned = null) => SpawnProp(propId, Props[addonPropId], position, rotation, onSpawned);
 
-        public static async void SpawnProp(int propId, AddonProp addonProp, Vector3 position, Quaternion rotation, Action<ClientProp> onSpawned = null)
+        public static async void SpawnProp(int propId, AddonProp addonProp, Vector3 position, Quaternion rotation, Action<GameProp> onSpawned = null)
         {
             var operation = Addressables.InstantiateAsync(addonProp.AssetReference, position, rotation);
             await operation.Task;
@@ -124,10 +125,10 @@ namespace Mindless.Sandbox
                 Debug.LogError($"Could not spawn prop {addonProp.id} with id {propId}");
                 return;
             }
-            var prop = operation.Result.GetComponent<ClientProp>();
+            var prop = operation.Result.GetComponent<GameProp>();
             prop.PropId = propId;
             prop.AddonPropId = addonProp.id;
-            if (LevelScene) LevelScene.RegisterProp(prop);
+            if (Level.Scene) Level.Scene.RegisterProp(prop);
             onSpawned.Invoke(prop);
         }
 
