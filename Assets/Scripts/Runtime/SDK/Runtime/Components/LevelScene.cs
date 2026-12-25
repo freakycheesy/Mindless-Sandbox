@@ -12,7 +12,7 @@ namespace Mindless.Sandbox.SDK
 
         private void Awake()
         {
-            GameApplication.LevelScene = this;
+            GameApplication.Level.Scene = this;
         }
 
         internal void HandleRpc(PropRpcMessage rpcMessage)
